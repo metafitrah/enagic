@@ -34,10 +34,48 @@ export interface ValueItem {
   desc: string;
 }
 
+export interface PixelTriggerConfig {
+  eventName?:
+    | 'PageView'
+    | 'ViewContent'
+    | 'Lead'
+    | 'CompleteRegistration'
+    | 'Contact'
+    | 'CustomEvent';
+  customEventName?: string;
+  metaPixelId?: string;
+  tiktokPixelId?: string;
+  ga4EventName?: string;
+  contentName?: string;
+  value?: number;
+  currency?: string;
+}
+
+export interface CustomFormField {
+  id: string;
+  label: string;
+  name: string;
+  type: 'text' | 'tel' | 'email' | 'select' | 'textarea';
+  placeholder?: string;
+  required?: boolean;
+  options?: string[];
+}
+
+export interface SliderImageItem {
+  imageUrl: string;
+  caption?: string;
+  title?: string;
+}
+
 export type CustomBlockType =
   | 'text'
   | 'image'
+  | 'image_slider'
   | 'video'
+  | 'button_only'
+  | 'custom_form'
+  | 'pixel_trigger'
+  | 'raw_html'
   | 'cta_banner'
   | 'testimonial'
   | 'checklist'
@@ -55,8 +93,42 @@ export interface CustomBlock {
   imageUrl?: string;
   caption?: string;
   videoUrl?: string;
+
+  // Button-only & CTA fields
   buttonText?: string;
   buttonHref?: string;
+  buttonStyle?: 'gold' | 'wa_green' | 'outline';
+  buttonFullWidth?: boolean;
+  openNewTab?: boolean;
+  buttonPixel?: PixelTriggerConfig;
+
+  // Custom Form fields
+  formBadge?: string;
+  formTitle?: string;
+  formFields?: CustomFormField[];
+  submitButtonText?: string;
+  afterSubmitAction?: 'thankyou_wa' | 'redirect_url' | 'show_message';
+  afterSubmitUrl?: string;
+  afterSubmitMessage?: string;
+  waGroupUrlOverride?: string;
+  riskReversalText?: string;
+  formButtonPixel?: PixelTriggerConfig;
+
+  // Image Slider fields
+  sliderImages?: SliderImageItem[];
+  sliderEffect?: 'slide' | 'fade' | 'kenburns';
+  sliderAutoplay?: boolean;
+  sliderIntervalSec?: number;
+  sliderShowDots?: boolean;
+
+  // Pixel Trigger block fields
+  pixelConfig?: PixelTriggerConfig;
+  pixelNote?: string;
+
+  // Raw HTML block fields
+  rawHtml?: string;
+
+  // Testimonial / Checklist / Countdown / Spacer
   authorName?: string;
   authorRole?: string;
   items?: string[];
@@ -66,6 +138,8 @@ export interface CustomBlock {
 }
 
 export interface LPContent {
+  slug?: string;
+  lpName?: string;
   sectionOrder?: string[];
   hiddenSections?: string[];
   customBlocks?: CustomBlock[];
@@ -127,6 +201,16 @@ export interface LPContent {
   mobileStickySub: string;
 }
 
+export interface LandingPageProfile {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  content: LPContent;
+  tracking: TrackingConfig;
+  updated_at?: string;
+}
+
 export interface FollowUpTemplate {
   label: string;
   message: string;
@@ -153,6 +237,8 @@ export interface LeadRecord {
   status: string;
   notes: string;
   wa_clicked: boolean;
+  lp_id?: string;
+  lp_name?: string;
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
