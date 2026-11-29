@@ -35,7 +35,13 @@ export interface ValueItem {
 }
 
 export interface PixelTriggerConfig {
-  eventName?: 'PageView' | 'ViewContent' | 'Lead' | 'CompleteRegistration' | 'Contact' | 'CustomEvent';
+  eventName?:
+    | 'PageView'
+    | 'ViewContent'
+    | 'Lead'
+    | 'CompleteRegistration'
+    | 'Contact'
+    | 'CustomEvent';
   customEventName?: string;
   metaPixelId?: string;
   tiktokPixelId?: string;
@@ -196,7 +202,7 @@ export interface LPContent {
 }
 
 export interface LandingPageProfile {
-  id: string; // 'default' or custom slug/id
+  id: string;
   slug: string;
   name: string;
   description?: string;
